@@ -82,6 +82,27 @@ if (existsSync(sitemapPath)) {
   expect(sitemap.includes('<loc>https://italocampos.cl/</loc>'), 'sitemap.xml no contiene la URL canónica.');
 }
 
+const trainingPath = resolve(dist, 'formacion/index.html');
+expect(existsSync(trainingPath), 'Falta la portada de Formación.');
+if (existsSync(trainingPath)) {
+  const training = readFileSync(trainingPath, 'utf8');
+  for (const phrase of ['Actividades abiertas', 'Talleres realizados', 'Formación para equipos', 'Ver archivo de RA01']) {
+    expect(training.includes(phrase), `Falta «${phrase}» en Formación.`);
+  }
+  expect(training.includes('href="/formacion/ra01/"'), 'Formación debe conservar acceso al archivo de RA01.');
+}
+if (existsSync(htmlPath)) {
+  const home = readFileSync(htmlPath, 'utf8');
+  const caseOrder = ['Tutoría clínica y razonamiento', 'Indicador de Egreso</h3>', 'Test Salival</h3>'].map((label) => home.indexOf(label));
+  expect(caseOrder.every((offset, i) => offset >= 0 && (i === 0 || offset > caseOrder[i - 1])), 'Orden incorrecto de casos destacados.');
+  expect(home.includes('href="#piloto"') && home.includes('id="piloto"'), 'Falta la ruta de piloto desde portada.');
+  for (const asset of ['tutoria-ejemplo.mp4', 'tutoria-ejemplo.jpg']) {
+    expect(home.includes('/' + asset) && existsSync(resolve(dist, asset)), `Falta el recurso de demostración ${asset}.`);
+  }
+  const redirects = readFileSync(resolve(dist, '_redirects'), 'utf8');
+  expect(!/^\s*\/formacion\/?\s+/m.test(redirects), 'Formación no debe redirigir al archivo RA01.');
+}
+
 const archiveDir = resolve(dist, 'formacion/ra01');
 for (const [path, phrases] of [
   ['index.html', ['Edición realizada', 'Inscripciones cerradas', 'Explorar Mosaico', 'Soporte para participantes', 'Próximas actividades']],

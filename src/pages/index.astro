@@ -8,10 +8,10 @@ import profileImage from '../assets/italo-profile.jpg';
 
 const navItems = [
   { href: '#inicio', label: 'Inicio' },
+  { href: '#sistemas', label: 'Casos aplicados' },
   { href: '#investigacion', label: 'Investigación' },
-  { href: '#sistemas', label: 'Sistemas' },
+  { href: '/formacion/', label: 'Formación' },
   { href: '#trayectoria', label: 'Trayectoria' },
-  { href: '/formacion/ra01', label: 'Formación' },
   { href: '#colaborar', label: 'Colaborar' },
 ];
 
@@ -24,7 +24,7 @@ const evidenceItems = [
     href: 'https://www.uvm.cl/noticias/academico-uvm-presenta-avances-inteligencia-artificial-aplicada-rehabilitacion-teleton-valparaiso/',
     external: true,
   },
-  { value: 'I + I', label: 'investigación e implementación', href: '#sistemas' },
+  { value: 'Lab', label: 'Rehabilitación Clínica Aumentada', href: '#laboratorio' },
 ];
 
 const workLines = [
@@ -88,7 +88,7 @@ const publications = [
 const catalogItems = [
   {
     title: 'HandMov',
-    status: 'Implementable',
+    status: 'Demostración',
     problem: 'Práctica de movimientos bimanuales y óculo-manuales con registro de sesión.',
     action: 'Propone actividades sin contacto apoyadas por visión computacional y exporta métricas de uso.',
     context: 'Rehabilitación motriz · Aplicación web',
@@ -114,13 +114,13 @@ const catalogItems = [
     cta: 'Abrir RehAPP',
   },
   {
-    title: 'Indicador de Egreso',
-    status: 'Implementable',
-    problem: 'Seguimiento de trayectorias y competencias de egreso en educación superior.',
-    action: 'Apoya la categorización y lectura de información académica para equipos docentes.',
-    context: 'Educación en salud · Seguimiento académico',
+    title: 'Movimientos generales mediante video',
+    status: 'En desarrollo',
+    problem: 'Explorar formas reproducibles de analizar movimientos generales a partir de video.',
+    action: 'Explora el apoyo computacional al análisis del movimiento. No es una herramienta diagnóstica.',
+    context: 'Visión computacional · Prototipo en desarrollo',
     href: '#contacto',
-    cta: 'Consultar por el sistema',
+    cta: 'Consultar por el desarrollo',
   },
 ];
 
@@ -174,25 +174,28 @@ const collaborationRoutes = [
     title: 'Proponer una colaboración científica',
     audience: 'Investigadores, grupos académicos, universidades, estudiantes de posgrado y equipos interdisciplinarios.',
     text: 'Conversemos sobre preguntas, diseños de estudio o líneas de investigación compartidas.',
-    cta: 'Conversar sobre investigación',
+    cta: 'Proponer un estudio',
+    body: 'Institución o equipo:\nPregunta de investigación:\nCómo podríamos colaborar:',
     subject: 'Colaboración científica desde italocampos.cl',
     event: 'collaboration_research_click',
   },
   {
     key: 'B',
-    title: 'Explorar un problema clínico o educativo',
+    title: 'Conversar sobre un piloto',
     audience: 'Universidades, centros clínicos, equipos de rehabilitación y organizaciones.',
     text: 'Podemos explorar si un problema concreto admite investigación, diseño, pilotaje o desarrollo de una solución.',
-    cta: 'Explorar colaboración institucional',
-    subject: 'Colaboración institucional desde italocampos.cl',
+    cta: 'Conversar sobre un piloto',
+    body: 'Institución o equipo:\nProblema concreto que quieren abordar:\nCon qué recursos cuentan:',
+    subject: 'Consulta por piloto desde italocampos.cl',
     event: 'collaboration_institution_click',
   },
   {
     key: 'C',
-    title: 'Invitarme a conversar o enseñar',
+    title: 'Formar a un equipo',
     audience: 'Congresos, seminarios, universidades, organizaciones profesionales y equipos institucionales.',
     text: 'Temas: IA y rehabilitación, educación en salud, aprendizaje clínico aumentativo, delegación cognitiva y adopción responsable.',
-    cta: 'Consultar disponibilidad',
+    cta: 'Solicitar formación para mi equipo',
+    body: 'Institución o equipo:\nA quién va dirigida la formación:\nQué les gustaría aprender o implementar:',
     subject: 'Invitación a conferencia o formación desde italocampos.cl',
     event: 'speaking_contact_click',
   },
@@ -280,7 +283,7 @@ const structuredData = {
 };
 ---
 
-<Layout structuredData={structuredData}>
+<Layout description="Ítalo Campos, académico UVM. Investigación y herramientas de IA para la formación clínica y la rehabilitación. Casos aplicados, talleres y colaboración institucional." structuredData={structuredData}>
   <a href="#contenido" class="fixed left-4 top-3 z-[60] -translate-y-24 bg-neutral-950 px-4 py-3 text-sm font-semibold text-white transition-transform focus:translate-y-0">
     Saltar al contenido principal
   </a>
@@ -302,7 +305,7 @@ const structuredData = {
         <span id="menu-label" aria-hidden="true">Menú</span>
       </button>
 
-      <ul class="hidden items-center gap-8 text-sm font-semibold text-neutral-700 md:flex">
+      <ul class="hidden items-center gap-4 text-sm lg:gap-8 font-semibold text-neutral-700 md:flex">
         {navItems.map((item) => (
           <li><a href={item.href} class="border-b border-transparent py-2 transition-colors hover:border-gold-600 hover:text-neutral-950">{item.label}</a></li>
         ))}
@@ -324,18 +327,15 @@ const structuredData = {
         <div class="min-w-0">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-800">Neurorehabilitación · Educación en salud · Inteligencia artificial</p>
           <h1 id="hero-title" class="text-balance mt-7 max-w-4xl font-serif text-[2.55rem] font-semibold leading-[1.05] tracking-[-0.025em] text-neutral-950 sm:text-5xl lg:text-[4rem]">
-            Investigo y construyo sistemas para integrar inteligencia artificial en la formación clínica y la rehabilitación.
+            Investigo y diseño herramientas de IA para la formación clínica y la rehabilitación.
           </h1>
           <p class="text-pretty mt-7 max-w-3xl text-lg leading-8 text-neutral-700 md:text-xl md:leading-9">
-            Soy Ítalo Campos, kinesiólogo, académico e investigador. Conecto experiencia clínica, educación en salud, investigación y desarrollo tecnológico. Me interesa que la inteligencia artificial amplíe nuestras capacidades sin desplazar el criterio ni la responsabilidad profesional.
+            Trabajo con universidades y equipos clínicos para probar soluciones que apoyen el aprendizaje y la práctica sin reemplazar el criterio profesional.
           </p>
-          <p class="mt-6 text-sm font-semibold text-neutral-600">Kinesiólogo · Magíster en Neurorehabilitación · Académico · Investigador</p>
+          <p class="mt-6 text-sm font-semibold text-neutral-600">Kinesiólogo · Magíster en Neurorehabilitación · Académico UVM</p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <AnimatedButton href="#lineas" variant="primary">Conocer mi trabajo</AnimatedButton>
-            <AnimatedButton href="#investigacion" variant="secondary">Ver investigación</AnimatedButton>
-            <a href="#colaborar" class="quiet-link inline-flex min-h-12 items-center justify-center px-2 text-sm font-semibold text-neutral-700 underline sm:justify-start">
-              Explorar colaboración
-            </a>
+            <AnimatedButton href="#sistemas" variant="primary" event="featured_cases_click" eventLabel="hero">Ver casos aplicados</AnimatedButton>
+            <AnimatedButton href="#piloto" variant="secondary" event="pilot_route_click" eventLabel="hero">Conversar sobre un piloto</AnimatedButton>
           </div>
         </div>
 
@@ -373,6 +373,153 @@ const structuredData = {
         ))}
       </div>
     </section>
+
+    <MotionSection id="sistemas" class="bg-white" labelledBy="sistemas-title">
+      <SectionHeading
+        id="sistemas-title"
+        eyebrow="Casos aplicados"
+        title="Tres problemas, tres herramientas"
+        lead="En cada caso, muestro el problema, lo que hicimos y lo que aún falta comprobar."
+      />
+
+      <div class="mt-14 space-y-7">
+        <article data-featured-case class="interactive-card grid overflow-hidden border border-stone-300 bg-stone-50 lg:grid-cols-[0.72fr_1.28fr]">
+          <div class="flex min-h-64 flex-col justify-between bg-neutral-950 p-7 text-white md:p-9">
+            <span class="text-xs font-bold uppercase tracking-[0.17em] text-gold-300">Aprendizaje clínico aumentativo</span>
+            <div>
+              <p class="font-serif text-6xl text-gold-300" aria-hidden="true">01</p>
+              <p class="mt-3 max-w-xs text-sm leading-6 text-neutral-400">Problema: acompañar el aprendizaje sin sustituir la elaboración y el razonamiento del estudiante.</p>
+            </div>
+          </div>
+          <div class="p-7 md:p-10">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-700">Investigación publicada</span>
+              <span class="text-xs text-neutral-500">Formación clínica</span>
+            </div>
+            <h3 class="mt-6 font-serif text-3xl font-semibold text-neutral-950">Tutoría clínica y razonamiento</h3>
+            <p class="mt-5 max-w-3xl text-sm leading-7 text-neutral-700">Diseñé tutores virtuales para que los estudiantes practiquen cómo justificar una decisión clínica. En dos estudios con estudiantes de Kinesiología examinamos la experiencia de uso y las preferencias de tutoría. Los resultados no demuestran una mejora del rendimiento académico.</p>
+            <details class="mt-6 border border-stone-300 bg-white">
+              <summary class="cursor-pointer px-5 py-4 text-sm font-semibold text-gold-900">Ver ejemplo de tutoría con un caso ficticio</summary>
+              <figure class="border-t border-stone-300 p-4">
+                <video class="w-full bg-neutral-950" controls playsinline preload="none" poster="/tutoria-ejemplo.jpg" aria-label="Secuencia ilustrativa de tutoría clínica">
+                  <source src="/tutoria-ejemplo.mp4" type="video/mp4" />
+                  El ejemplo en texto está debajo.
+                </video>
+                <figcaption class="mt-3 text-xs leading-6 text-neutral-600">Secuencia ilustrativa; no es una grabación de Sofía ni de estudiantes.</figcaption>
+                <ol class="mt-3 space-y-2 text-sm leading-6 text-neutral-700">
+                  <li><strong>Caso ficticio:</strong> A una persona le cuesta levantarse de una silla. Un estudiante propone un ejercicio.</li>
+                  <li><strong>Tutor:</strong> ¿Qué observarías primero para distinguir entre falta de fuerza, dolor y una dificultad de equilibrio?</li>
+                  <li><strong>Aprendizaje:</strong> El estudiante explica qué observaría y qué hallazgo le haría cambiar su hipótesis. El tutor devuelve una pregunta, no la respuesta.</li>
+                </ol>
+              </figure>
+            </details>
+            <AnimatedButton href="#publicaciones" variant="ghost" event="case_research_click" eventLabel="tutoria" class="mt-4">Leer los estudios</AnimatedButton>
+            <AnimatedButton
+              href="https://chatgpt.com/g/g-69af7564ee6c8191836a581664b84f19-sofia-tutor-de-internado-kinesiologia-uvm-2026"
+              external
+              variant="ghost"
+              event="system_case_click"
+              eventLabel="tutor_virtual_clinico_educativo"
+              class="mt-5"
+            >
+              Abrir tutor original en ChatGPT
+            </AnimatedButton>
+          </div>
+        </article>
+
+        <article data-featured-case class="interactive-card grid overflow-hidden border border-stone-300 bg-stone-50 lg:grid-cols-[0.72fr_1.28fr]">
+          <div class="flex min-h-64 flex-col justify-between bg-gold-50 p-7 md:p-9">
+            <span class="text-xs font-bold uppercase tracking-[0.17em] text-gold-900">Trayectoria académica</span>
+            <div>
+              <p class="font-serif text-6xl text-gold-700" aria-hidden="true">02</p>
+              <p class="mt-3 max-w-xs text-sm leading-6 text-neutral-700">Problema: interpretar el avance curricular sin perder de vista de dónde sale cada dato.</p>
+            </div>
+          </div>
+          <div class="p-7 md:p-10">
+            <span class="inline-flex border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-700">Consulta para piloto</span>
+            <h3 class="mt-6 font-serif text-3xl font-semibold text-neutral-950">Indicador de Egreso</h3>
+            <p class="mt-5 max-w-3xl text-sm leading-7 text-neutral-700">Un sistema de apoyo para que los equipos de carrera revisen la trayectoria académica, distingan qué datos faltan y preparen una conversación de acompañamiento.</p>
+            <div class="mt-6 border-l border-gold-500 bg-white p-4 text-sm leading-7 text-neutral-700">
+              <strong>Ejemplo ficticio.</strong> Ante un ramo cursado más de una vez, la dirección revisa qué intentos y notas sustentan el indicador y confirma qué antecedentes faltan antes de orientar al estudiante.
+            </div>
+            <p class="mt-4 text-xs leading-6 text-neutral-600">Orienta la revisión; no establece una probabilidad validada de titularse ni toma decisiones por el equipo.</p>
+            <AnimatedButton href="#piloto" variant="ghost" event="pilot_route_click" eventLabel="indicador" class="mt-4">Conversar sobre un piloto</AnimatedButton>
+          </div>
+        </article>
+
+        <article data-featured-case class="interactive-card grid overflow-hidden border border-stone-300 bg-stone-50 lg:grid-cols-[0.9fr_1.1fr]">
+          <div class="relative min-h-72 overflow-hidden bg-neutral-900">
+            <video class="aspect-video w-full object-cover lg:aspect-auto lg:h-full" autoplay muted loop controls playsinline preload="auto" aria-label="Demostración en video del sistema Test Salival">
+              <source src="/test_salival.mp4" type="video/mp4" />
+              Tu navegador no puede reproducir el video. Puedes abrir la aplicación mediante el enlace del caso.
+            </video>
+          </div>
+          <div class="p-7 md:p-10">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="border border-gold-500 bg-gold-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-900">Demostración disponible</span>
+              <span class="text-xs text-neutral-500">Cocreación clínica</span>
+            </div>
+            <h3 class="mt-6 font-serif text-3xl font-semibold text-neutral-950">Test Salival</h3>
+            <p class="mt-5 max-w-3xl text-sm leading-7 text-neutral-700">Sistema digital para apoyar la evaluación y registro de sialorrea, desarrollado desde una necesidad clínica concreta y cocreado junto a una profesional de fonoaudiología de Teletón Valparaíso.</p>
+            <p class="mt-5 text-xs leading-6 text-neutral-600">Se presenta como sistema de apoyo y registro. No se afirma validación clínica ni eficacia diagnóstica.</p>
+            <AnimatedButton
+              href="https://test-salival.italocampos.cl"
+              external
+              variant="ghost"
+              event="system_case_click"
+              eventLabel="test_salival"
+              class="mt-5"
+            >
+              Abrir Test Salival
+            </AnimatedButton>
+          </div>
+        </article>
+      </div>
+
+      <details class="mt-12 border border-stone-300 bg-stone-50">
+        <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-semibold text-neutral-950 md:px-8">
+          <span>Otros desarrollos</span>
+          <span class="text-2xl font-normal text-gold-800" aria-hidden="true">+</span>
+        </summary>
+        <div class="border-t border-stone-300 p-6 md:p-8">
+          <div class="grid gap-5 md:grid-cols-2">
+            {catalogItems.map((item) => (
+              <article class="border border-stone-300 bg-white p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <h3 class="font-serif text-2xl font-semibold text-neutral-950">{item.title}</h3>
+                  <span class="border border-stone-300 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.13em] text-neutral-700">{item.status}</span>
+                </div>
+                <dl class="mt-6 space-y-4 text-sm leading-6">
+                  <div><dt class="font-semibold text-neutral-900">Problema</dt><dd class="mt-1 text-neutral-600">{item.problem}</dd></div>
+                  <div><dt class="font-semibold text-neutral-900">Qué hace</dt><dd class="mt-1 text-neutral-600">{item.action}</dd></div>
+                  <div><dt class="font-semibold text-neutral-900">Contexto</dt><dd class="mt-1 text-neutral-600">{item.context}</dd></div>
+                </dl>
+                <AnimatedButton href={item.href} external={item.href.startsWith('http')} variant="ghost" event="system_case_click" eventLabel={item.title} class="mt-5">{item.cta}</AnimatedButton>
+              </article>
+            ))}
+          </div>
+
+          <div class="mt-8 border-t border-stone-300 pt-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h3 class="font-serif text-2xl font-semibold text-neutral-950">Simuladores y asistentes</h3>
+                <p class="mt-2 text-sm leading-6 text-neutral-600">Demostradores conversacionales para aprendizaje, comunicación y razonamiento clínico.</p>
+              </div>
+              <span class="border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-700">Demostrador</span>
+            </div>
+            <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+              {demonstrations.map((demo) => (
+                <li>
+                  <a href={demo.href} target="_blank" rel="noopener noreferrer" data-event="system_case_click" data-event-label={demo.title} class="quiet-link inline-flex min-h-11 items-center text-sm font-semibold text-gold-800 underline">
+                    {demo.title}<span class="sr-only"> (abre en una pestaña nueva)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </details>
+    </MotionSection>
 
     <MotionSection class="bg-neutral-950 text-white" innerClass="mx-auto max-w-5xl px-6 md:px-8" labelledBy="pregunta-title">
       <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">Una pregunta que atraviesa mi trabajo</p>
@@ -499,139 +646,11 @@ const structuredData = {
       </div>
     </MotionSection>
 
-    <MotionSection class="bg-neutral-950 text-white" innerClass="mx-auto max-w-5xl px-6 md:px-8" labelledBy="laboratorio-title">
+    <MotionSection id="laboratorio" class="bg-neutral-950 text-white" innerClass="mx-auto max-w-5xl px-6 md:px-8" labelledBy="laboratorio-title">
       <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">Del conocimiento al sistema</p>
       <h2 id="laboratorio-title" class="text-balance mt-6 font-serif text-3xl font-semibold leading-tight md:text-5xl">Cuando una pregunta necesita una herramienta, la construyo para poder probarla.</h2>
       <p class="text-pretty mt-7 max-w-3xl text-base leading-8 text-neutral-300 md:text-lg">Uso el Laboratorio de Rehabilitación Clínica Aumentada como espacio de construcción y experimentación. Allí convierto problemas que surgen en la docencia y la práctica clínica en prototipos, sistemas evaluables y experiencias de implementación.</p>
       <p class="mt-9 border-l border-gold-400 pl-5 font-serif text-2xl text-white">Laboratorio de Rehabilitación Clínica Aumentada</p>
-    </MotionSection>
-
-    <MotionSection id="sistemas" class="bg-white" labelledBy="sistemas-title">
-      <SectionHeading
-        id="sistemas-title"
-        eyebrow="Sistemas construidos"
-        title="Tres sistemas que nacieron de preguntas concretas"
-        lead="Los presento por el problema que abordan, el contexto en que surgieron y su estado real. Son herramientas para observar, aprender o apoyar una tarea; el juicio profesional sigue siendo humano."
-      />
-
-      <div class="mt-14 space-y-7">
-        <article data-featured-case class="interactive-card grid overflow-hidden border border-stone-300 bg-stone-50 lg:grid-cols-[0.72fr_1.28fr]">
-          <div class="flex min-h-64 flex-col justify-between bg-neutral-950 p-7 text-white md:p-9">
-            <span class="text-xs font-bold uppercase tracking-[0.17em] text-gold-300">Aprendizaje clínico aumentativo</span>
-            <div>
-              <p class="font-serif text-6xl text-gold-300" aria-hidden="true">01</p>
-              <p class="mt-3 max-w-xs text-sm leading-6 text-neutral-400">Problema: acompañar el aprendizaje sin sustituir la elaboración y el razonamiento del estudiante.</p>
-            </div>
-          </div>
-          <div class="p-7 md:p-10">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-700">En funcionamiento</span>
-              <span class="text-xs text-neutral-500">Formación clínica · Investigación asociada</span>
-            </div>
-            <h3 class="mt-6 font-serif text-3xl font-semibold text-neutral-950">Tutor virtual clínico-educativo</h3>
-            <p class="mt-5 max-w-3xl text-sm leading-7 text-neutral-700">Sistema conversacional utilizado para acompañar aprendizaje y reflexión clínica mediante distintas arquitecturas de tutoría. Su implementación ha generado además preguntas de investigación sobre alfabetización, uso y preferencias de tutoría virtual.</p>
-            <p class="mt-6 text-sm font-semibold text-neutral-800">Problema → implementación → investigación publicada</p>
-            <AnimatedButton
-              href="https://chatgpt.com/g/g-69af7564ee6c8191836a581664b84f19-sofia-tutor-de-internado-kinesiologia-uvm-2026"
-              external
-              variant="ghost"
-              event="system_case_click"
-              eventLabel="tutor_virtual_clinico_educativo"
-              class="mt-5"
-            >
-              Abrir demostrador
-            </AnimatedButton>
-          </div>
-        </article>
-
-        <article data-featured-case class="interactive-card grid overflow-hidden border border-stone-300 bg-stone-50 lg:grid-cols-[0.9fr_1.1fr]">
-          <div class="relative min-h-72 overflow-hidden bg-neutral-900">
-            <video class="aspect-video w-full object-cover lg:aspect-auto lg:h-full" autoplay muted loop controls playsinline preload="auto" aria-label="Demostración en video del sistema Test Salival">
-              <source src="/test_salival.mp4" type="video/mp4" />
-              Tu navegador no puede reproducir el video. Puedes abrir la aplicación mediante el enlace del caso.
-            </video>
-          </div>
-          <div class="p-7 md:p-10">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="border border-gold-500 bg-gold-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-900">En funcionamiento</span>
-              <span class="text-xs text-neutral-500">Cocreación clínica</span>
-            </div>
-            <h3 class="mt-6 font-serif text-3xl font-semibold text-neutral-950">Test Salival</h3>
-            <p class="mt-5 max-w-3xl text-sm leading-7 text-neutral-700">Sistema digital para apoyar la evaluación y registro de sialorrea, desarrollado desde una necesidad clínica concreta y cocreado junto a una profesional de fonoaudiología de Teletón Valparaíso.</p>
-            <p class="mt-5 text-xs leading-6 text-neutral-600">Se presenta como sistema de apoyo y registro. No se afirma validación clínica ni eficacia diagnóstica.</p>
-            <AnimatedButton
-              href="https://test-salival.italocampos.cl"
-              external
-              variant="ghost"
-              event="system_case_click"
-              eventLabel="test_salival"
-              class="mt-5"
-            >
-              Abrir Test Salival
-            </AnimatedButton>
-          </div>
-        </article>
-
-        <article data-featured-case class="interactive-card grid overflow-hidden border border-stone-300 bg-stone-50 lg:grid-cols-[0.72fr_1.28fr]">
-          <div class="flex min-h-64 flex-col justify-between bg-gold-50 p-7 md:p-9">
-            <span class="text-xs font-bold uppercase tracking-[0.17em] text-gold-900">Visión computacional · En desarrollo</span>
-            <div>
-              <p class="font-serif text-6xl text-gold-700" aria-hidden="true">03</p>
-              <p class="mt-3 max-w-xs text-sm leading-6 text-neutral-700">Problema: explorar formas objetivas y reproducibles de analizar movimiento a partir de video.</p>
-            </div>
-          </div>
-          <div class="p-7 md:p-10">
-            <span class="inline-flex border border-gold-600 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-gold-900">En desarrollo</span>
-            <h3 class="mt-6 font-serif text-3xl font-semibold text-neutral-950">Evaluación de movimientos generales mediante video</h3>
-            <p class="mt-5 max-w-3xl text-sm leading-7 text-neutral-700">Sistema en desarrollo orientado a explorar apoyo computacional para el análisis objetivo de movimientos generales del recién nacido a partir de video.</p>
-            <p class="mt-5 border-l border-gold-500 pl-4 text-xs leading-6 text-neutral-600">No es una herramienta diagnóstica ni se presenta como sustituto de una evaluación clínica especializada.</p>
-          </div>
-        </article>
-      </div>
-
-      <details class="mt-12 border border-stone-300 bg-stone-50">
-        <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-semibold text-neutral-950 md:px-8">
-          <span>Explorar sistemas y desarrollos</span>
-          <span class="text-2xl font-normal text-gold-800" aria-hidden="true">+</span>
-        </summary>
-        <div class="border-t border-stone-300 p-6 md:p-8">
-          <div class="grid gap-5 md:grid-cols-2">
-            {catalogItems.map((item) => (
-              <article class="border border-stone-300 bg-white p-6">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                  <h3 class="font-serif text-2xl font-semibold text-neutral-950">{item.title}</h3>
-                  <span class="border border-stone-300 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.13em] text-neutral-700">{item.status}</span>
-                </div>
-                <dl class="mt-6 space-y-4 text-sm leading-6">
-                  <div><dt class="font-semibold text-neutral-900">Problema</dt><dd class="mt-1 text-neutral-600">{item.problem}</dd></div>
-                  <div><dt class="font-semibold text-neutral-900">Qué hace</dt><dd class="mt-1 text-neutral-600">{item.action}</dd></div>
-                  <div><dt class="font-semibold text-neutral-900">Contexto</dt><dd class="mt-1 text-neutral-600">{item.context}</dd></div>
-                </dl>
-                <AnimatedButton href={item.href} external={item.href.startsWith('http')} variant="ghost" event="system_case_click" eventLabel={item.title} class="mt-5">{item.cta}</AnimatedButton>
-              </article>
-            ))}
-          </div>
-
-          <div class="mt-8 border-t border-stone-300 pt-8">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h3 class="font-serif text-2xl font-semibold text-neutral-950">Simuladores y asistentes</h3>
-                <p class="mt-2 text-sm leading-6 text-neutral-600">Demostradores conversacionales para aprendizaje, comunicación y razonamiento clínico.</p>
-              </div>
-              <span class="border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-700">Demostrador</span>
-            </div>
-            <ul class="mt-6 grid gap-3 sm:grid-cols-2">
-              {demonstrations.map((demo) => (
-                <li>
-                  <a href={demo.href} target="_blank" rel="noopener noreferrer" data-event="system_case_click" data-event-label={demo.title} class="quiet-link inline-flex min-h-11 items-center text-sm font-semibold text-gold-800 underline">
-                    {demo.title}<span class="sr-only"> (abre en una pestaña nueva)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </details>
     </MotionSection>
 
     <MotionSection id="impacto-social" class="border-y border-stone-200 bg-gold-50/60" labelledBy="transferencia-title">
@@ -686,6 +705,11 @@ const structuredData = {
       </div>
     </MotionSection>
 
+    <MotionSection id="formacion" class="border-y border-stone-200 bg-stone-50" labelledBy="formacion-title">
+      <SectionHeading id="formacion-title" eyebrow="Formación" title="Talleres para aprender construyendo" lead="Formación aplicada para profesionales y equipos de educación en salud y rehabilitación. Explora experiencias realizadas o consulta por una actividad para tu institución." />
+      <AnimatedButton href="/formacion/" variant="secondary" event="training_visit_click" eventLabel="home" class="mt-6">Explorar formación</AnimatedButton>
+    </MotionSection>
+
     <MotionSection id="trayectoria" class="bg-white" labelledBy="trayectoria-title">
       <SectionHeading
         id="trayectoria-title"
@@ -693,6 +717,7 @@ const structuredData = {
         title="Una trayectoria clínica que explica por qué trabajo estos problemas"
         lead="Antes de construir sistemas digitales trabajé durante años directamente con personas, familias, estudiantes y equipos de rehabilitación. Esa experiencia sigue siendo el punto de referencia desde donde evalúo qué tecnología aporta y cuál agrega complejidad sin resolver el problema."
       />
+      <div id="perfil"></div>
       <ol class="mt-14 border-t border-stone-300">
         {trajectory.map((item, index) => (
           <li class="grid gap-4 border-b border-stone-300 py-8 md:grid-cols-[0.24fr_0.76fr] md:gap-10 md:py-10">
@@ -710,22 +735,6 @@ const structuredData = {
       </ol>
     </MotionSection>
 
-    <MotionSection id="perfil" class="border-y border-stone-200 bg-stone-100" labelledBy="perfil-title">
-      <div class="grid gap-10 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-800">Perfil profesional</p>
-          <h2 id="perfil-title" class="mt-5 font-serif text-4xl font-semibold leading-tight text-neutral-950">Ítalo Campos Montenegro</h2>
-          <p class="mt-5 text-sm font-semibold leading-7 text-neutral-700">Kinesiólogo · Magíster en Neurorehabilitación · Académico · Investigador</p>
-          <a href="https://orcid.org/0009-0007-0325-3344" target="_blank" rel="me noopener noreferrer" data-event="orcid_click" data-event-label="profile" class="quiet-link mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-gold-800 underline">Ver perfil ORCID<span class="sr-only"> (abre en una pestaña nueva)</span></a>
-        </div>
-        <div class="space-y-5 text-base leading-8 text-neutral-700">
-          <p>Kinesiólogo y Magíster en Neurorehabilitación. Mi trayectoria comenzó en la práctica clínica y progresivamente se extendió hacia la docencia, la investigación y el desarrollo de sistemas digitales aplicados a educación en salud y rehabilitación.</p>
-          <p>Actualmente soy académico de la Universidad Viña del Mar. Investigo la interacción entre estudiantes, profesionales e inteligencia artificial y desarrollo experiencias donde estos hallazgos puedan transformarse en herramientas, procesos o sistemas concretos.</p>
-          <p>Me interesa especialmente una pregunta: cuánto podemos ampliar nuestras capacidades mediante IA sin perder aquello que hace responsable una decisión clínica o educativa.</p>
-        </div>
-      </div>
-    </MotionSection>
-
     <MotionSection id="colaborar" class="bg-neutral-950 text-white" labelledBy="colaborar-title">
       <SectionHeading
         id="colaborar-title"
@@ -736,13 +745,13 @@ const structuredData = {
       />
       <div class="mt-14 grid gap-px overflow-hidden border border-white/15 bg-white/15 lg:grid-cols-3">
         {collaborationRoutes.map((route) => (
-          <article data-collaboration-route class="flex h-full flex-col bg-neutral-950 p-7 md:p-9">
+          <article id={route.key === 'B' ? 'piloto' : undefined} data-collaboration-route class="flex h-full scroll-mt-28 flex-col bg-neutral-950 p-7 md:p-9">
             <span class="font-serif text-3xl text-gold-300">{route.key}</span>
             <h3 class="mt-8 font-serif text-2xl font-semibold leading-tight text-white">{route.title}</h3>
             <p class="mt-5 text-sm font-semibold leading-6 text-gold-200">{route.audience}</p>
             <p class="mt-4 flex-1 text-sm leading-7 text-neutral-300">{route.text}</p>
             <a
-              href={`mailto:italo.campos.montenegro@gmail.com?subject=${encodeURIComponent(route.subject)}`}
+              href={`mailto:italo.campos.montenegro@gmail.com?subject=${encodeURIComponent(route.subject)}&body=${encodeURIComponent(route.body)}`}
               data-event={route.event}
               data-event-label={route.key}
               class="mt-8 inline-flex min-h-12 items-center justify-between gap-4 border-t border-white/20 pt-5 text-sm font-semibold text-white transition-colors hover:text-gold-200"
@@ -759,7 +768,7 @@ const structuredData = {
         <div>
           <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-800">Contacto</p>
           <h2 id="contacto-title" class="text-balance mt-6 max-w-3xl font-serif text-3xl font-semibold leading-tight text-neutral-950 md:text-5xl">Conversemos desde un problema concreto</h2>
-          <p class="mt-6 max-w-2xl text-base leading-8 text-neutral-700">Cuéntame brevemente el contexto, la institución si corresponde y qué te gustaría investigar, construir o compartir. Responderé por el mismo medio.</p>
+          <p class="mt-6 max-w-2xl text-base leading-8 text-neutral-700">Cuéntame el problema, el equipo y qué les gustaría estudiar, probar o aprender. No incluyas información identificable de pacientes ni estudiantes.</p>
         </div>
         <div class="flex flex-col gap-3">
           <AnimatedButton
@@ -798,7 +807,8 @@ const structuredData = {
           <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
             <li><a href="#investigacion" class="hover:text-gold-200">Investigación</a></li>
             <li><a href="https://orcid.org/0009-0007-0325-3344" target="_blank" rel="me noopener noreferrer" data-event="orcid_click" data-event-label="footer" class="hover:text-gold-200">ORCID<span class="sr-only"> (abre en una pestaña nueva)</span></a></li>
-            <li><a href="#sistemas" class="hover:text-gold-200">Sistemas</a></li>
+            <li><a href="#sistemas" class="hover:text-gold-200">Casos aplicados</a></li>
+            <li><a href="/formacion/" class="hover:text-gold-200">Formación</a></li>
             <li><a href="#colaborar" class="hover:text-gold-200">Colaborar</a></li>
             <li><a href="https://observatorioitd.cl/" target="_blank" rel="noopener noreferrer" data-event="social_impact_observatory_click" data-event-label="footer" class="hover:text-gold-200">Observatorio<span class="sr-only"> (abre en una pestaña nueva)</span></a></li>
             <li><a href="https://www.instagram.com/italo_campos_montenegro?utm_source=ig_web_button_share_sheet&amp;igsi=ZDNlZDc0MzIxNw==" target="_blank" rel="me noopener noreferrer" data-event="social_instagram_click" data-event-label="footer" class="hover:text-gold-200">Instagram<span class="sr-only"> (abre en una pestaña nueva)</span></a></li>
