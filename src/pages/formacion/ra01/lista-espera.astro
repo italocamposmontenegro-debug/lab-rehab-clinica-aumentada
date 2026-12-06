@@ -1,5 +1,5 @@
 ---
 import Layout from '../../../layouts/RA01Layout.astro';
-import {ra01,paymentsEnabled} from '../../../config/ra01.config';
+import {ra01} from '../../../config/ra01.config';
 ---
-<Layout title="Disponibilidad RA01" path={`${ra01.canonicalPath}/lista-espera`}><main id="contenido" class="section-shell ra-subpage"><h1>Consultar disponibilidad</h1><p>La lista de espera no requiere pago ni garantiza un cupo. Si hay una vacante, recibirás una invitación con su plazo de respuesta.</p>{paymentsEnabled&&ra01.tally.waitlistUrl?<a class="ra-button" href={ra01.tally.waitlistUrl} data-ra-event="ra01_waitlist">Anotarme en la lista</a>:<p class="ra-note">La lista de espera se habilitará si se agotan los cupos.</p>}<a href={`mailto:${ra01.supportEmail}`} data-ra-event="ra01_waitlist">Consultar por correo</a></main></Layout>
+<Layout title="Próximas actividades de formación" path={`${ra01.canonicalPath}/lista-espera`}><main id="contenido" class="section-shell ra-subpage"><h1>Próximas actividades de formación</h1><p>RA01 ya se realizó y no tiene lista de espera. Por ahora no hay nuevas fechas confirmadas.</p><a href={`mailto:${ra01.supportEmail}?subject=Pr%C3%B3ximas%20actividades%20de%20formaci%C3%B3n`}>Consultar por correo</a></main></Layout>

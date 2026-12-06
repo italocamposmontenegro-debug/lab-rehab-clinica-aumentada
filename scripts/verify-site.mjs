@@ -82,6 +82,22 @@ if (existsSync(sitemapPath)) {
   expect(sitemap.includes('<loc>https://italocampos.cl/</loc>'), 'sitemap.xml no contiene la URL canónica.');
 }
 
+const archiveDir = resolve(dist, 'formacion/ra01');
+for (const [path, phrases] of [
+  ['index.html', ['Edición realizada', 'Inscripciones cerradas', 'Explorar Mosaico', 'Soporte para participantes', 'Próximas actividades']],
+  ['pago/index.html', ['Inscripciones y pagos cerrados', 'Soporte para participantes']],
+  ['pagar/index.html', ['Inscripciones y pagos cerrados']],
+  ['lista-espera/index.html', ['no tiene lista de espera']],
+]) {
+  const file = resolve(archiveDir, path);
+  expect(existsSync(file), `Falta RA01/${path}.`);
+  if (!existsSync(file)) continue;
+  const html = readFileSync(file, 'utf8');
+  for (const phrase of phrases) expect(html.includes(phrase), `Falta «${phrase}» en RA01/${path}.`);
+  expect(!/href="https:\/\/(?:tally\.so|www\.flow\.cl)\//.test(html), `Enlace de cobro o inscripción activo en RA01/${path}.`);
+  expect(!html.includes('data-registration-cta'), `Botón de inscripción activo en RA01/${path}.`);
+}
+
 if (failures.length > 0) {
   console.error(`Verificación fallida (${failures.length}):`);
   failures.forEach((failure) => console.error(`- ${failure}`));

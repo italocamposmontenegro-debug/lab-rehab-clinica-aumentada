@@ -1,4 +1,4 @@
-import { activePricing } from '../../../src/config/ra01-pricing.mjs';
+import { activePricing, ra01EditionClosed } from '../../../src/config/ra01-pricing.mjs';
 
 export function paymentResponse(now = Date.now(), enabled = true) {
   if (!enabled) return new Response('Inscripciones y pagos cerrados.', { status: 503, headers: { 'Cache-Control': 'no-store' } });
@@ -11,6 +11,7 @@ export function paymentResponse(now = Date.now(), enabled = true) {
 }
 
 export function onRequestGet({ env }) {
+  if (ra01EditionClosed) return new Response('Inscripciones y pagos cerrados para RA01.', { status: 410, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Content-Type': 'text/plain; charset=utf-8' } });
   // No user-supplied date, amount or destination can change the price.
   return paymentResponse(Date.now(), env.RA01_COMMERCE_BUILD === '1');
 }

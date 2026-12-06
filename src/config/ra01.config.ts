@@ -1,12 +1,12 @@
 import {contractFinal, privateBuild} from './ra01-private-build.mjs';
-import { pricing, formatPrice } from './ra01-pricing.mjs';
+import { pricing, formatPrice, ra01EditionClosed } from './ra01-pricing.mjs';
 /** Public, non-secret edition configuration. Never put Zoom, Drive grants or credentials here. */
 export const ra01 = {
   edition: 'RA01', productName: 'Rehabilitación Aumentada 01',
   labName: 'Laboratorio de Rehabilitación Clínica Aumentada',
   instructor: 'Ítalo Campos Montenegro',
-  descriptor: 'Aprende a adaptar funcionalmente software asistivo con inteligencia artificial a partir de una necesidad concreta y tu criterio profesional.',
-  introduction: 'En RA01 trabajaremos sobre una base funcional de Comunicación Aumentativa y Alternativa como caso de construcción. No necesitas programar desde cero.',
+  descriptor: 'Taller de adaptación de software asistivo con inteligencia artificial a partir de una necesidad concreta y el criterio profesional.',
+  introduction: 'En esta edición trabajamos sobre una base de Comunicación Aumentativa y Alternativa. La idea fue adaptar una herramienta a una necesidad realista sin programar desde cero.',
   date: '2026-10-31', timezone: 'America/Santiago', startTime: '09:00', endTime: '13:30',
   price: pricing.regularPrice, currency: 'CLP', platform: 'Zoom',
   regularPrice: pricing.regularPrice, promoPrice: pricing.promoPrice,
@@ -22,10 +22,11 @@ export const ra01 = {
   orcid: 'https://orcid.org/0009-0007-0325-3344',
   linkedin: 'https://cl.linkedin.com/in/italo-campos-montenegro-789534376',
   termsVersion: '2026-09-24.2', privacyVersion: '2026-09-24.2', formVersion: 'ra01-v4',
+  editionClosed: ra01EditionClosed,
   mode: 'production' as 'preview' | 'production',
   tally: { registrationUrl: 'https://tally.so/r/7RGv6a' as string | null, technicalCheckUrl: 'https://tally.so/r/pbaWj8' as string | null, waitlistUrl: null as string | null },
   // Operator-controlled availability. Update after checking Sheets and payment channels; no live stock is implied.
-  transferAvailability: 'normal' as 'normal' | 'limited' | 'closed',
+  transferAvailability: 'closed' as 'normal' | 'limited' | 'closed',
   onlinePaymentProvider: 'flow',
   onlinePaymentType: 'payment_button',
   onlinePaymentUrl: privateBuild.onlinePaymentUrl,
@@ -60,7 +61,7 @@ export function productionBlockers() {
   if (!ra01.tally.registrationUrl?.startsWith('https://tally.so/')) blocks.push('tally.registrationUrl');
   return blocks;
 }
-export const paymentsEnabled = productionBlockers().length === 0;
+export const paymentsEnabled = !ra01.editionClosed && productionBlockers().length === 0;
 export const registrationEnabled = paymentsEnabled;
 export const onlinePaymentEnabled = paymentsEnabled && isOfficialOnlinePayment(ra01.onlinePaymentProvider, ra01.onlinePaymentType, ra01.onlinePaymentUrl);
 export const agenda = [

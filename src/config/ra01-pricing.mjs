@@ -1,3 +1,5 @@
+export const ra01EditionClosed = true;
+
 // One schedule for the page, transfers and server-side Flow routing.
 export const pricing = Object.freeze({
   regularPrice: 39000,

@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { activePricing, pricing } from '../src/config/ra01-pricing.mjs';
-import { paymentResponse } from '../functions/formacion/ra01/pagar.js';
+import { paymentResponse, onRequestGet as routePayment } from '../functions/formacion/ra01/pagar.js';
+
+import { onRequestGet as routePrice } from '../functions/formacion/ra01/precio.js';
 
 const boundaries = [
   ['2026-10-04T20:52:31.999-03:00', 39000, pricing.regularPaymentUrl],
@@ -46,4 +48,13 @@ test('Distinct reusable official Flow buttons', () => {
 });
 test('Invalid dates cannot silently select a payment', () => {
   assert.throws(() => activePricing(NaN), TypeError);
+});
+
+test('Archived edition closes public routes even with commerce enabled', async () => {
+  const payment = routePayment({ env: { RA01_COMMERCE_BUILD: '1' } });
+  assert.equal(payment.status, 410);
+  assert.equal(payment.headers.get('location'), null);
+  const price = routePrice();
+  assert.equal(price.status, 410);
+  assert.deepEqual(await price.json(), { closed: true });
 });

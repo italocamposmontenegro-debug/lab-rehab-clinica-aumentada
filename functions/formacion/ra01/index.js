@@ -1,10 +1,10 @@
-import { activePricing } from '../../../src/config/ra01-pricing.mjs';
+import { activePricing, ra01EditionClosed } from '../../../src/config/ra01-pricing.mjs';
 
 // The edge clock also prices the HTML when JavaScript is disabled or the
 // visitor's computer has an incorrect clock. Only these RA01 pages are routed.
 export async function onRequestGet({ next, env }) {
   const response = await next();
-  if (env.RA01_COMMERCE_BUILD !== '1' || !response.headers.get('content-type')?.includes('text/html')) return response;
+  if (ra01EditionClosed || env.RA01_COMMERCE_BUILD !== '1' || !response.headers.get('content-type')?.includes('text/html')) return response;
   const state = activePricing();
   const headers = new Headers(response.headers);
   headers.set('Cache-Control', 'no-store');
