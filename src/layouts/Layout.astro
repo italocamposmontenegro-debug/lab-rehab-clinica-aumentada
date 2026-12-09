@@ -65,6 +65,9 @@ const base = import.meta.env.BASE_URL;
     {structuredData && (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     )}
+    {Astro.url.pathname === '/' && (
+      <meta name="business-profile-verification" content="EmlmjxSPUYAI6iRPScw4SZbZu-ys1ni0-lYbwlIqcS4" />
+    )}
   </head>
   <body class="bg-stone-50 font-sans text-neutral-800 antialiased">
     <slot />
